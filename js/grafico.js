@@ -33,7 +33,6 @@ const NOMES_ABAS = {
     'receita': 'Receita',
     'despesa-fixa': 'Despesas Fixas',
     'despesa-variavel': 'Despesas Variáveis',
-    'gastos': 'Gastos',
     'metas': 'Metas'
 };
 
@@ -286,33 +285,6 @@ function atualizarGrafico() {
         labels = metricasValidas.map(m => m.label);
         dados = metricasValidas.map(m => m.valor);
         cores = metricasValidas.map(m => m.cor);
-    } else if (abaAtiva === 'gastos') {
-        // Aba Gastos: Exibe todos os gastos (fixos + variáveis) agrupados por categoria
-        const dadosGastos = transacoesGlobais.filter(t => t.tipo === 'despesa-fixa' || t.tipo === 'despesa-variavel');
-        if (dadosGastos.length === 0) {
-            canvas.style.display = 'none';
-            chartEmpty.style.display = 'flex';
-            if (meuGraficoInstancia) {
-                meuGraficoInstancia.destroy();
-                meuGraficoInstancia = null;
-            }
-            return;
-        }
-
-        const totais = {};
-        dadosGastos.forEach(t => {
-            const chave = t.categoria || (t.tipo === 'despesa-fixa' ? 'Despesa Fixa' : 'Despesa Variável');
-            totais[chave] = (totais[chave] || 0) + (Number(t.valor) || 0);
-        });
-
-        labels = Object.keys(totais);
-        dados = Object.values(totais);
-        const paletaCores = [
-            '#ef4444', '#f97316', '#f59e0b', '#8b5cf6',
-            '#3b82f6', '#ec4899', '#10b981', '#6366f1',
-            '#64748b', '#06b6d4', '#f43f5e'
-        ];
-        cores = paletaCores.slice(0, labels.length);
     } else {
         // Pega apenas as transações da aba ativa
         const dadosAba = transacoesGlobais.filter(t => {

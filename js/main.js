@@ -19,25 +19,22 @@ tabBtns.forEach(btn => {
             if (aba === 'receita') tituloAba.textContent = 'Receitas';
             if (aba === 'despesa-fixa') tituloAba.textContent = 'Despesas Fixas';
             if (aba === 'despesa-variavel') tituloAba.textContent = 'Despesas Variáveis';
-            if (aba === 'gastos') tituloAba.textContent = 'Gastos / Importar Extrato';
             if (aba === 'metas') tituloAba.textContent = 'Metas Financeiras';
         }
 
         const btnAdicionar = document.getElementById('btn-adicionar');
         if (btnAdicionar) {
-            btnAdicionar.style.display = (aba === 'geral' || aba === 'gastos' || aba === 'metas') ? 'none' : 'flex';
+            btnAdicionar.style.display = (aba === 'geral' || aba === 'metas') ? 'none' : 'flex';
         }
 
         const btnFiltro = document.getElementById('btn-filtro');
         if (btnFiltro) {
-            btnFiltro.style.display = (aba === 'gastos' || aba === 'metas') ? 'none' : 'flex';
+            btnFiltro.style.display = (aba === 'metas') ? 'none' : 'flex';
         }
 
         const listContainer = document.getElementById('list-container');
-        const gastosView = document.getElementById('gastos-view');
         const metasView = document.getElementById('metas-view');
-        if (listContainer) listContainer.style.display = (aba === 'gastos' || aba === 'metas') ? 'none' : 'block';
-        if (gastosView) gastosView.style.display = (aba === 'gastos') ? 'flex' : 'none';
+        if (listContainer) listContainer.style.display = (aba === 'metas') ? 'none' : 'block';
         if (metasView) metasView.style.display = (aba === 'metas') ? 'flex' : 'none';
 
         // 4. CORREÇÃO: Força a lista a redesenhar imediatamente ao mudar de aba
@@ -83,7 +80,7 @@ if (btnAdicionar) {
         const abaAtivaObj = document.querySelector('.tab-btn.active');
         if (abaAtivaObj) {
             const abaAtiva = abaAtivaObj.getAttribute('data-tab');
-            if (abaAtiva !== 'geral' && abaAtiva !== 'gastos' && abaAtiva !== 'metas') {
+            if (abaAtiva !== 'geral' && abaAtiva !== 'metas') {
                 abrirModal(`modal-${abaAtiva}`);
             }
         }
